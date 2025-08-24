@@ -1,0 +1,34 @@
+# ===================================================================
+# Python Package Dependencies
+# ===================================================================
+# This file lists the packages required to run the project.
+# For a production environment, it is highly recommended to pin the versions
+# of these packages for reproducibility (e.g., pandas==2.1.0).
+
+# --- Core Data Science and ML ---
+pandas
+numpy
+scikit-learn
+tensorflow
+
+# --- Google Cloud Platform (GCP) Integration ---
+google-cloud-bigquery
+google-cloud-storage
+google-cloud-aiplatform
+google-auth
+google-auth-oauthlib # Often needed for notebook authentication flows
+
+# --- Model and File I/O ---
+joblib     # For serializing scikit-learn models
+PyYAML     # For loading the .yaml configuration files
+
+# --- Visualization ---
+matplotlib
+seaborn
+
+# --- Advanced ML & LLM (Conceptual) ---
+# These libraries are for the knowledge distillation and interpretation parts.
+# They might be heavy, so install them as needed.
+transformers
+bitsandbytes # For LLM quantization
+shap         # For model interpretability (SHAP values)

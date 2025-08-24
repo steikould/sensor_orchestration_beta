@@ -1,0 +1,65 @@
+# ===================================================================
+# Machine Learning Model Hyperparameters
+# ===================================================================
+# This file centralizes the hyperparameters for all models in the project.
+# This allows for easy tuning and experimentation without changing the source code.
+
+# --- LSTM Autoencoder ---
+lstm_autoencoder:
+  sequence_length: 24      # Number of time steps in each sequence (e.g., 24 hours)
+  num_features: null       # To be determined dynamically from data
+  encoding_dim: 32         # Size of the compressed representation (bottleneck)
+
+  training:
+    epochs: 50
+    batch_size: 32
+    validation_split: 0.1
+    early_stopping_patience: 5
+
+# --- Isolation Forest ---
+isolation_forest:
+  n_estimators: 100        # Number of trees in the forest
+  max_samples: 256         # Number of samples to draw to train each tree
+  contamination: 0.1       # Expected proportion of anomalies in the dataset
+  random_state: 42         # For reproducibility
+
+# --- Transformer Anomaly Detector ---
+transformer:
+  sequence_length: 24      # Input sequence length
+  num_features: null       # To be determined dynamically from data
+  d_model: 128             # Dimensionality of the input and output of the transformer layers
+  n_heads: 8               # Number of attention heads
+  num_encoder_layers: 2    # Number of stacked encoder layers
+
+  training:
+    epochs: 20
+    batch_size: 32
+    validation_split: 0.1
+    early_stopping_patience: 3
+
+# --- Hybrid Ensemble ---
+hybrid_ensemble:
+  # Configuration for the stacking meta-learner
+  meta_learner:
+    type: "LogisticRegression"
+    class_weight: "balanced" # Useful for imbalanced anomaly data
+    random_state: 42
+
+  # Example weights for the weighted average method
+  # Note: These should be tuned based on model performance.
+  weighted_average:
+    weights:
+      lstm: 0.4
+      iforest: 0.3
+      transformer: 0.3
+
+# --- Knowledge Distillation ---
+knowledge_distillation:
+  teacher_model: "Llama-3.1-8B-Instruct" # Identifier for the teacher model
+  student_architecture: "lstm"
+
+  training:
+    epochs: 10
+    batch_size: 32
+    temperature: 4.0   # Temperature for softening probabilities
+    alpha: 0.3         # Weight of the student's task-specific loss vs. the distillation loss

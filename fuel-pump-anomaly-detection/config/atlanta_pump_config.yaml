@@ -1,0 +1,44 @@
+# ===================================================================
+# Atlanta Fuel Pipeline Facility - Pump System Configuration
+# ===================================================================
+# This file contains location-specific settings for the Atlanta facility.
+
+# BigQuery Data Source Configuration
+bigquery:
+  project_id: "your-gcp-project-id"  # Overridden by environment variables if set
+  dataset: "fuel_sensor_data"
+  table: "pump_readings_atlanta"
+
+# Location and Asset Identification
+location:
+  id: "atlanta-main"
+  name: "Atlanta Main Blending Facility"
+  timezone: "America/New_York"
+
+# List of critical sensor IDs to be monitored at this facility.
+# This list is used by the PumpDataExtractor to query the correct data.
+sensors:
+  - 'P-A1-IN-PRESS'
+  - 'P-A1-OUT-PRESS'
+  - 'P-A1-MOT-TEMP'
+  - 'P-A1-VIB-X'
+  - 'P-A1-VIB-Y'
+  - 'P-B2-IN-PRESS'
+  - 'P-B2-OUT-PRESS'
+  - 'P-B2-MOT-TEMP'
+  - 'P-B2-VIB-X'
+  - 'P-B2-VIB-Y'
+  - 'P-C3-FLOW-RATE'
+  - 'P-C3-MOT-RPM'
+
+# Data preprocessing settings specific to this location's data patterns.
+# These can override the defaults in `sensor_config.py`.
+preprocessing:
+  missing_values_method: 'interpolate' # Use time-based interpolation
+  rolling_windows: ['5T', '30T', '1H'] # 5-min, 30-min, 1-hour rolling stats
+  lag_periods: [1, 5, 10]
+  outlier_cols:
+    - 'pressure'
+    - 'temperature'
+    - 'vibration'
+    - 'flow_rate'

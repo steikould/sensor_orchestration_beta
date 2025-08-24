@@ -1,0 +1,39 @@
+# ===================================================================
+# Deployment Configuration
+# ===================================================================
+# This file contains all settings related to deploying the models to
+# Google Cloud Platform (GCP).
+
+gcp:
+  project_id: "your-gcp-project-id"  # Your target Google Cloud project ID
+  location: "us-central1"            # The default region for deployments
+
+# Google Cloud Storage (GCS) for model artifact storage
+gcs:
+  bucket_name: "your-fuel-pump-models-bucket" # A unique GCS bucket name
+
+# Google Artifact Registry for storing containerized models
+artifact_registry:
+  repository: "fuel-pump-models" # Name of the Docker repository
+  # The full image URI will be constructed as:
+  # {location}-docker.pkg.dev/{project_id}/{repository}/{model_name}:{version}
+
+# BigQuery ML (BQML) for in-database model deployment
+bqml:
+  dataset: "pump_anomaly_models" # The BigQuery dataset to store BQML models
+
+# Vertex AI for MLOps and model serving
+vertex_ai:
+  # Configuration for Vertex AI Experiments
+  experiment:
+    name: "pump-anomaly-detection"
+
+  # Configuration for Vertex AI Endpoints for real-time serving
+  endpoint:
+    name: "fuel-pump-anomaly-endpoint"
+    machine_type: "n1-standard-4" # The machine type for the serving nodes
+
+  # Configuration for Vertex AI Pipelines
+  pipeline:
+    # Path to the compiled pipeline definition (e.g., on GCS)
+    template_path: "gs://your-fuel-pump-models-bucket/pipelines/retraining_pipeline.json"
